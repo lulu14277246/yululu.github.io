@@ -36,6 +36,12 @@ yarn-error.log*
 # vercel
 .vercel
 
+# playwright cache
+.playwright-mcp/
+
+# personal files
+个人简历/
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
