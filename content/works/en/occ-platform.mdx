@@ -1,0 +1,118 @@
+---
+title: 'OCC \xB7 AI Custom Packaging Creative Design Platform'
+description: 'An AI packaging creative design platform combining conversational and tool-based controllable generation, leveraging ControlNet multi-channel fusion and QwenVL image recognition for the full workflow from concept to 3D visual rendering'
+date: "2025-06-01"
+tags:
+  - "AIGC"
+  - "Packaging Design"
+  - "ComfyUI"
+  - "Controllable Generation"
+cover: "/images/works/occ-cover.jpg"
+featured: true
+role: "AI Product Manager / Senior Product Design Specialist"
+timeline: "2024.10 — 2025.06"
+tools:
+  - "Figma"
+  - "ComfyUI"
+  - "Stable Diffusion"
+  - "LoRA"
+  - "ControlNet"
+  - "QwenVL"
+---
+
+## Overview
+
+OCC (Customer Online Communication Cloud Platform) is an AI-driven custom packaging creative design platform serving brands and packaging enterprises. The platform innovatively combines **conversational generation** and **tool-based controllable generation** — two AI interaction modes — to achieve full-process automation from concept input to 3D visual rendering in packaging design.
+
+![OCC Platform Design Interface — Conversational & Tool-based Dual Mode](/images/works/occ-cover.jpg)
+
+## Problem & Challenge
+
+At project launch, the team faced these core technical bottlenecks:
+
+- **Gap between multi-turn semantic understanding and creative realization:** How to precisely transform user design needs described in natural language (e.g., "minimalist style, lavender elements, European borders") into visual outputs matching expectations? This is the biggest technical challenge in AI packaging design.
+- **Precise control of box structure:** Packaging box structures are complex and diverse (airplane boxes, flip-top boxes, telescopic boxes, etc.), making it difficult for AI to precisely match structural lines, fold lines, and window openings of specific box types.
+- **High design-to-production conversion error rate:** AI-generated creative images suffer from color deviation and detail loss during actual printing production, making them unsuitable for mass production.
+- **2D resources insufficient for 3D content needs:** Clients increasingly require 3D renderings for design approval, but traditional design tools generate 3D renders at high cost and long cycles.
+
+## Technical Breakthroughs
+
+### Breakthrough 1: Conversational Generation — From Natural Language to Packaging Creativity
+
+Built an AI packaging creative generation system based on multi-turn dialogue. Users describe brand, product, style preferences, and color schemes in natural language, and the AI automatically parses requirements and generates corresponding packaging design proposals.
+
+![AI-Generated Packaging Creative Proposal](/images/works/occ-doc/occ-doc-img-1.png)
+
+**Core Technologies:**
+- QwenVL-based image semantic understanding for precise text-to-visual mapping
+- Multi-turn dialogue context memory supporting progressive creative refinement
+- Automatic learning and retention of brand color and style characteristics
+
+**Key Metric:** Conversational generation success rate stable at **90%**, covering mainstream packaging style categories.
+
+### Breakthrough 2: Tool-based Controllable Generation — Precisely Controlling Every Design Detail
+
+Addressing conversational generation's limitations in structural precision, innovatively designed a tool-based controllable generation mode, enabling users to precisely control every parameter of design output.
+
+**Core Technical Architecture:**
+
+1. **ControlNet Multi-channel Fusion:** Precise identification and control of box structural lines through multi-channel ControlNet, ensuring AI-generated packaging designs strictly follow target box type structural characteristics
+2. **QwenVL + Img2Img + HD Upscaling Three-in-One Workflow:**
+   - QwenVL Image Recognition: Understanding visual semantics of reference images
+   - Image-to-Image (Img2Img): Creative generation based on structural constraints
+   - HD Upscaling: Ensuring output meets print-grade resolution requirements
+3. **LoRA Style Fine-tuning:** Training brand-specific LoRA models for precise reproduction of brand visual characteristics
+
+**Key Metrics:**
+- Structural matching precision improved **40%**
+- Detail reproduction error **≤ 5%**
+- Box structure generation stability **95%**
+
+## Product Features
+
+### Dual-Mode Design Interface
+
+- **Conversational Mode:** Users describe needs through a chat interface, and AI automatically generates multiple creative proposals
+- **Tool-based Mode:** Professional users precisely control creative attributes (style, color, elements, box type, etc.) through a parameter panel
+
+### Creative Attribute System
+
+Multi-dimensional creative attribute configuration:
+- Product information (name, brand, category)
+- Packaging style (cardboard box, airplane box, gift box, etc.)
+- Design style (minimalist, Chinese chic, European, tech, etc.)
+- Color scheme (primary color, secondary color, accent color)
+
+### Real-time 3D Preview
+
+Integrated 3D rendering engine supporting real-time 3D preview of design drafts. Clients can rotate and zoom to examine packaging effects, reducing communication costs in design approval.
+
+### Standardized Box Type Database
+
+Box type resources organized by type, application, and process, supporting quick search and precise matching.
+
+## Outcome & Value
+
+### Technical Value
+
+- Established the packaging industry's first "conversational + tool-based" dual-mode AI creative generation technology system
+- Developed a reusable ControlNet multi-channel fusion workflow
+- Formed a complete model selection and evaluation methodology
+
+### Business Value
+
+- Compressed packaging creative design cycle from **days to minutes**
+- Significantly reduced creative trial-and-error costs, enabling rapid A/B testing
+- Empowered non-design background business personnel to directly participate in the creative process
+
+### Strategic Value
+
+- Built the company's technical moat in AI packaging design
+- Formed a complete technology chain from AI creativity to production delivery
+- Laid the core technical foundation for subsequent AI products (such as D-Cubed)
+
+## Reflection
+
+- **Balancing controllability and creativity:** While the tool-based mode improves control precision, it somewhat limits AI's creative divergence — finding the optimal balance between the two remains an ongoing challenge.
+- **Technical leap from 2D to 3D:** 3D rendering quality improvement requires continued investment, particularly in material reproduction and lighting effects.
+- **Industry knowledge depth determines product height:** The packaging industry's professional barriers demand that AI products deeply understand printing processes, material properties, and production constraints — generic AI capabilities are far from sufficient.

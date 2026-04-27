@@ -1,0 +1,62 @@
+{
+  "nav": {
+    "works": "作品",
+    "blog": "博客",
+    "about": "关于",
+    "contact": "联系"
+  },
+  "hero": {
+    "greeting": "> initializing...",
+    "role": "神经产品架构师 · AI 工作流先锋",
+    "cta": "探索作品"
+  },
+  "home": {
+    "featuredWorks": "精选作品",
+    "latestArticles": "最新文章",
+    "viewAll": "查看全部"
+  },
+  "works": {
+    "title": "作品集",
+    "subtitle": "精选设计项目",
+    "role": "角色",
+    "timeline": "时间",
+    "tools": "工具",
+    "overview": "项目概述",
+    "challenge": "问题与挑战",
+    "process": "设计过程",
+    "solution": "最终方案",
+    "outcome": "成果与反思",
+    "prevProject": "上一篇",
+    "nextProject": "下一篇"
+  },
+  "blog": {
+    "title": "博客",
+    "subtitle": "设计思考与学习笔记",
+    "readMore": "阅读全文"
+  },
+  "about": {
+    "title": "关于",
+    "subtitle": "神经产品架构师 · AI 工作流先锋 · 数字边疆探索者",
+    "philosophy": "设计宣言",
+    "experience": "演进轨迹",
+    "skills": "能力矩阵"
+  },
+  "contact": {
+    "title": "联系我",
+    "subtitle": "有项目想聊聊？欢迎联系。",
+    "name": "姓名",
+    "email": "邮箱",
+    "message": "留言",
+    "send": "发送",
+    "sending": "发送中...",
+    "sent": "已发送！",
+    "error": "发送失败，请稍后重试。"
+  },
+  "notFound": {
+    "message": "这个页面不存在。",
+    "backHome": "返回首页"
+  },
+  "footer": {
+    "copyright": "保留所有权利。"
+  }
+}
