@@ -14,7 +14,8 @@ export function BlogCard({ post, locale, index = 0 }: BlogCardProps) {
       className="group block animate-fade-in-up"
       style={{ animationDelay: `${index * 0.1}s`, opacity: 0 }}
     >
-      <article className="p-5 glass rounded-xl holo-border shimmer-hover transition-all duration-300 group-hover:-translate-y-0.5 group-hover:shadow-[0_0_20px_rgba(0,229,255,0.1),0_0_40px_rgba(168,85,247,0.06)]">
+      <article className="relative p-5 glass rounded-xl holo-border shimmer-hover transition-all duration-300 group-hover:-translate-y-0.5 group-hover:shadow-[0_0_20px_rgba(0,229,255,0.1),0_0_40px_rgba(168,85,247,0.06)] overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-br from-accent/0 via-transparent to-accent-secondary/0 group-hover:from-accent/5 group-hover:to-accent-secondary/5 transition-all duration-500 pointer-events-none" />
         <time className="text-xs text-holo-cyan/40 uppercase tracking-wider font-mono">
           {post.date}
         </time>

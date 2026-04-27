@@ -25,6 +25,7 @@ export function WorkCard({ work, locale, index = 0 }: WorkCardProps) {
                 className="w-full h-full object-cover transition-all duration-500 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent transition-opacity duration-500 group-hover:opacity-0" />
+              <div className="absolute inset-0 bg-gradient-to-br from-accent/0 via-transparent to-accent-secondary/0 group-hover:from-accent/5 group-hover:to-accent-secondary/5 transition-all duration-500" />
             </>
           ) : (
             <div className="w-full h-full flex items-center justify-center text-text-tertiary text-xs bg-card">
@@ -46,7 +47,7 @@ export function WorkCard({ work, locale, index = 0 }: WorkCardProps) {
               {work.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="text-xs text-text-tertiary bg-white/[0.04] border border-white/[0.06] px-2 py-0.5 rounded"
+                  className="text-xs text-text-tertiary bg-white/[0.04] border border-white/[0.06] px-2 py-0.5 rounded transition-colors group-hover:border-accent/20 group-hover:text-text-secondary"
                 >
                   {tag}
                 </span>

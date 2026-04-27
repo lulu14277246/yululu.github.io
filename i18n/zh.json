@@ -7,7 +7,7 @@
   },
   "hero": {
     "greeting": "> initializing...",
-    "role": "神经产品架构师 · AI 工作流先锋",
+    "role": "AI 产品架构师 · AI 工作流先锋",
     "cta": "探索作品"
   },
   "home": {
@@ -36,7 +36,7 @@
   },
   "about": {
     "title": "关于",
-    "subtitle": "神经产品架构师 · AI 工作流先锋 · 数字边疆探索者",
+    "subtitle": "AI 产品架构师 · AI 工作流先锋 · 数字边疆探索者",
     "philosophy": "设计宣言",
     "experience": "演进轨迹",
     "skills": "能力矩阵"

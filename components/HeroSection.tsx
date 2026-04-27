@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { type Locale } from "@/i18n/config";
@@ -10,7 +10,9 @@ export function HeroSection({ locale }: { locale: Locale }) {
   const greeting = t("greeting");
   const [displayed, setDisplayed] = useState("");
   const [done, setDone] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
 
+  // Typing animation
   useEffect(() => {
     let i = 0;
     const timer = setInterval(() => {
@@ -25,8 +27,28 @@ export function HeroSection({ locale }: { locale: Locale }) {
     return () => clearInterval(timer);
   }, [greeting]);
 
+  // Mouse follow glow
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+
+    const handleMove = (e: MouseEvent) => {
+      const rect = section.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      section.style.setProperty("--mouse-x", `${x}px`);
+      section.style.setProperty("--mouse-y", `${y}px`);
+    };
+
+    section.addEventListener("mousemove", handleMove);
+    return () => section.removeEventListener("mousemove", handleMove);
+  }, []);
+
   return (
-    <section className="relative overflow-hidden min-h-screen flex items-center">
+    <section
+      ref={sectionRef}
+      className="hero-mouse-glow relative overflow-hidden min-h-screen flex items-center"
+    >
       {/* Video background */}
       <video
         autoPlay
@@ -38,6 +60,17 @@ export function HeroSection({ locale }: { locale: Locale }) {
       >
         <source src="/videos/hero-bg.mp4?v=1" type="video/mp4" />
       </video>
+
+      {/* Mouse-follow glow — positioned via CSS custom properties */}
+      <div
+        className="absolute pointer-events-none w-[400px] h-[400px] rounded-full opacity-0 transition-opacity duration-300"
+        style={{
+          left: "var(--mouse-x, 50%)",
+          top: "var(--mouse-y, 50%)",
+          transform: "translate(-50%, -50%)",
+          background: "radial-gradient(circle, rgba(0,229,255,0.08) 0%, rgba(168,85,247,0.04) 40%, transparent 70%)",
+        }}
+      />
 
       {/* Ambient glow orbs */}
       <div className="absolute top-1/4 left-1/4 w-[500px] h-[500px] rounded-full bg-accent/5 blur-[120px] pointer-events-none" />
@@ -55,7 +88,9 @@ export function HeroSection({ locale }: { locale: Locale }) {
             />
           </p>
           <h1 className="font-[family-name:var(--font-display)] text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[0.9] glow-text">
-            <span className="gradient-text-holo">Xiao Yu</span>
+            <span className="glitch-text gradient-text-holo" data-text="Xiao Yu">
+              Xiao Yu
+            </span>
           </h1>
         </div>
 
@@ -66,7 +101,7 @@ export function HeroSection({ locale }: { locale: Locale }) {
           </p>
           <Link
             href={`/${locale}/works`}
-            className="group/btn relative inline-flex items-center gap-3 px-8 py-3.5 text-sm font-medium tracking-[0.15em] uppercase overflow-hidden rounded-lg border border-white/15 transition-all duration-500 hover:border-accent/40 hover:bg-accent/10 hover:shadow-[0_0_30px_rgba(0,229,255,0.15)]"
+            className="group/btn relative inline-flex items-center gap-3 px-8 py-3.5 text-sm font-medium tracking-[0.15em] uppercase overflow-hidden rounded-lg border border-white/15 transition-all duration-500 hover:border-accent/40 hover:bg-accent/10 hover:shadow-[0_0_30px_rgba(0,229,255,0.15)] hover:animate-pulse-glow"
           >
             <span className="relative z-10 text-text-primary group-hover/btn:text-accent transition-colors duration-300">
               {t("cta")}

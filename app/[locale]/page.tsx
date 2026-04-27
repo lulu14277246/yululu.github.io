@@ -7,6 +7,7 @@ import { getFeaturedWorks, getLatestPosts } from "@/lib/content";
 import { WorkCard } from "@/components/WorkCard";
 import { BlogCard } from "@/components/BlogCard";
 import { HeroSection } from "@/components/HeroSection";
+import { ScrollReveal } from "@/components/ScrollReveal";
 
 interface HomePageProps {
   params: Promise<{ locale: string }>;
@@ -19,7 +20,7 @@ export async function generateMetadata({
   return {
     title:
       locale === "zh"
-        ? "Xiao Yu — 神经产品架构师"
+        ? "Xiao Yu — AI 产品架构师"
         : "Xiao Yu — Neural Product Architect",
     description:
       locale === "zh"
@@ -38,8 +39,12 @@ export default async function HomePage({ params }: HomePageProps) {
   return (
     <div>
       <HeroSection locale={locale as Locale} />
-      <FeaturedWorks works={works} locale={locale as Locale} />
-      <LatestPosts posts={posts} locale={locale as Locale} />
+      <ScrollReveal>
+        <FeaturedWorks works={works} locale={locale as Locale} />
+      </ScrollReveal>
+      <ScrollReveal delay={150}>
+        <LatestPosts posts={posts} locale={locale as Locale} />
+      </ScrollReveal>
     </div>
   );
 }

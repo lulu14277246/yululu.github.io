@@ -14,7 +14,7 @@ export async function generateMetadata({
     title: locale === "zh" ? "关于" : "About",
     description:
       locale === "zh"
-        ? "神经产品架构师 · AI 工作流先锋 · 数字边疆探索者"
+        ? "AI 产品架构师 · AI 工作流先锋 · 数字边疆探索者"
         : "Neural Product Architect · AI Workflow Pioneer · Digital Frontier Explorer",
   };
 }
@@ -37,42 +37,54 @@ function AboutContent({ locale }: { locale: string }) {
     locale === "zh"
       ? [
           {
-            role: "AI 产品经理",
-            company: "印工社数字科技有限公司",
-            period: "2024.10 — 至今",
-            desc: "独立主导 AI 产品全链路交付。运用 Claude Code 驱动 Vibe Coding 完成从需求定义、原型构建到落地验证的全流程，推动 3 个 AI 产品从 0→1。搭建 AI 全链路工作流，单人完成 4-5 人团队交付量。",
+            period: "2024",
+            phase: "觉醒期",
+            headline: "当 AI 成为思考的延伸",
+            company: "印工社数字科技有限公司 · AI 产品经理",
+            body: "一个人，一支 AI 工作流，三个从零到一的产品。这不是效率的叠加，而是能力的跃迁——Claude Code 是我的结对工程师，Vibe Coding 是我的设计语言。我开始相信：未来的产品团队，不在于人数，而在于人与 AI 的共振频率。",
+            metrics: ["3 个 AI 产品 0→1", "单人 = 4-5 人团队交付量", "AI 全链路工作流"],
           },
           {
-            role: "设计经理 / 团队负责人",
-            company: "海尔数字科技有限公司",
-            period: "2020.06 — 2024.09",
-            desc: "率先将 AIGC 引入集团设计流程。主导 ComfyUI + LoRA 落地 10+ 项目，构建 Design Token 组件库。设计周期缩短 50%，沉淀 500+ 设计资产。",
+            period: "2020",
+            phase: "融合期",
+            headline: "把 AIGC 带进工业流水线",
+            company: "海尔数字科技有限公司 · 设计经理 / 团队负责人",
+            body: "在一个传统工业集团里率先引入 AIGC，不是技术选择，是认知选择。ComfyUI + LoRA 不是工具链，是一条重新定义「设计生产关系」的管道。当设计周期被压缩一半，当 500+ 资产从无到有沉淀下来，我看到了 AI 重新分配创造力的起点。",
+            metrics: ["ComfyUI + LoRA 落地 10+ 项目", "设计周期 -50%", "500+ 设计资产"],
           },
           {
-            role: "设计总监",
-            company: "联合视界数字传媒有限公司",
-            period: "2017.06 — 2020.06",
-            desc: "用数据验证设计决策。主导 UniUI 五个大版本迭代，点播率 20%→34%，付费率翻倍，ARPU 翻倍。",
+            period: "2017",
+            phase: "验证期",
+            headline: "用数据给设计一个答案",
+            company: "联合视界数字传媒有限公司 · 设计总监",
+            body: "UniUI 五个大版本迭代，每一次都有用户行为数据在背后推动。点播率从 20% 到 34%，付费率翻倍——这些数字不是终点，而是证明：好的设计可以被量化，可以被迭代，可以被工程化。这是我从设计师走向产品人的原点。",
+            metrics: ["UniUI 5 个大版本", "点播率 20%→34%", "付费率 ×2 · ARPU ×2"],
           },
         ]
       : [
           {
-            role: "AI Product Manager",
-            company: "YBG Digital Tech Co., Ltd.",
-            period: "2024.10 — Present",
-            desc: "Independently leading end-to-end AI product delivery. Leveraging Claude Code and Vibe Coding across the full process from requirement definition through prototyping to validation, shipped 3 AI products from 0→1. Built full-stack AI workflow, solo output matching a 4-5 person team.",
+            period: "2024",
+            phase: "Awakening",
+            headline: "When AI becomes an extension of thought",
+            company: "YBG Digital Tech Co., Ltd. · AI Product Manager",
+            body: "One person, one AI workflow, three products from zero to one. This isn't incremental efficiency — it's a capability leap. Claude Code is my pair engineer, Vibe Coding is my design language. I've come to believe: the future product team isn't measured by headcount, but by the resonance frequency between human and AI.",
+            metrics: ["3 AI products 0→1", "Solo = 4-5 person output", "Full-stack AI workflow"],
           },
           {
-            role: "Design Manager / Team Lead",
-            company: "Haier Digital Technology",
-            period: "2020.06 — 2024.09",
-            desc: "First to bring AIGC into the group's design process. Led ComfyUI + LoRA across 10+ projects, built Design Token library. Design cycles cut 50%, 500+ assets accumulated.",
+            period: "2020",
+            phase: "Convergence",
+            headline: "Bringing AIGC into the industrial pipeline",
+            company: "Haier Digital Technology · Design Manager / Team Lead",
+            body: "Being the first to introduce AIGC into a legacy industrial group wasn't a technology choice — it was a cognitive one. ComfyUI + LoRA wasn't a toolchain but a pipeline that redefined the \"design production relationship.\" When design cycles compress by half and 500+ assets accumulate from nothing, you witness the starting point of AI redistributing creativity.",
+            metrics: ["ComfyUI + LoRA across 10+ projects", "Design cycle -50%", "500+ design assets"],
           },
           {
-            role: "Design Director",
-            company: "United Vision Digital Media",
-            period: "2017.06 — 2020.06",
-            desc: "Proving design decisions with data. Led UniUI through 5 major versions—on-demand rate 20%→34%, payment rate doubled, ARPU doubled.",
+            period: "2017",
+            phase: "Validation",
+            headline: "Giving design a data-driven answer",
+            company: "United Vision Digital Media · Design Director",
+            body: "UniUI through five major versions, each driven by user behavior data behind the scenes. On-demand rate from 20% to 34%, payment rate doubled — these numbers aren't the destination but the proof: good design can be quantified, iterated, and engineered. This was the origin of my evolution from designer to product thinker.",
+            metrics: ["UniUI 5 major versions", "On-demand 20%→34%", "Payment ×2 · ARPU ×2"],
           },
         ];
 
@@ -135,20 +147,29 @@ function AboutContent({ locale }: { locale: string }) {
           <span className="text-accent font-mono text-sm">//</span>
           {t("experience")}
         </h2>
-        <div className="space-y-8">
+        <div className="space-y-12">
           {experiences.map((exp) => (
-            <div key={exp.period} className="border-l-2 pl-6 relative" style={{ borderImage: "linear-gradient(to bottom, #00E5FF, #A855F7, #E040FB) 1" }}>
+            <div key={exp.period} className="border-l-2 pl-8 relative group" style={{ borderImage: "linear-gradient(to bottom, #00E5FF, #A855F7, #E040FB) 1" }}>
               <div className="absolute left-[-5px] top-1 w-2 h-2 rounded-full bg-accent animate-pulse-glow" />
-              <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1">
-                <div>
-                  <h3 className="font-semibold">{exp.role}</h3>
-                  <p className="text-sm text-text-secondary">{exp.company}</p>
-                </div>
-                <span className="text-xs text-text-tertiary whitespace-nowrap font-mono">
-                  {exp.period}
-                </span>
+              <div className="flex items-baseline gap-3 mb-2">
+                <span className="text-xs text-accent font-mono tracking-wider">{exp.period}</span>
+                <span className="text-xs text-text-tertiary font-mono uppercase tracking-[0.2em]">{exp.phase}</span>
               </div>
-              <p className="text-sm text-text-secondary mt-2">{exp.desc}</p>
+              <h3 className="text-lg font-semibold font-[family-name:var(--font-display)] tracking-tight mb-1">
+                <span className="gradient-text">{exp.headline}</span>
+              </h3>
+              <p className="text-sm text-text-tertiary mb-3">{exp.company}</p>
+              <p className="text-sm text-text-secondary leading-relaxed">{exp.body}</p>
+              <div className="flex flex-wrap gap-2 mt-4">
+                {exp.metrics.map((m) => (
+                  <span
+                    key={m}
+                    className="text-xs text-accent/70 bg-accent/[0.06] border border-accent/[0.12] px-2.5 py-1 rounded font-mono"
+                  >
+                    {m}
+                  </span>
+                ))}
+              </div>
             </div>
           ))}
         </div>

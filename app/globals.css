@@ -125,6 +125,14 @@
   animation: holo-rotate 3s linear infinite;
 }
 
+/* Holo-border glow pulse on hover */
+.group:hover .holo-border {
+  box-shadow:
+    0 0 20px rgba(0, 229, 255, 0.08),
+    0 0 40px rgba(168, 85, 247, 0.05);
+  animation: holo-pulse 2s ease-in-out infinite;
+}
+
 /* ===== Shimmer hover effect ===== */
 .shimmer-hover {
   position: relative;
@@ -356,6 +364,11 @@
   100% { transform: translateX(100%); }
 }
 
+@keyframes holo-pulse {
+  0%, 100% { box-shadow: 0 0 20px rgba(0, 229, 255, 0.08), 0 0 40px rgba(168, 85, 247, 0.05); }
+  50% { box-shadow: 0 0 25px rgba(0, 229, 255, 0.14), 0 0 50px rgba(168, 85, 247, 0.09); }
+}
+
 @keyframes holo-gradient-flow {
   0% { background-position: 0% 50%; }
   50% { background-position: 100% 50%; }
@@ -369,4 +382,88 @@
 
 .animate-blink {
   animation: blink 1s step-end infinite;
+}
+
+/* ===== Mouse follow glow in Hero ===== */
+.hero-mouse-glow:hover > div:nth-child(2) {
+  opacity: 1 !important;
+}
+
+/* ===== Glitch text effect ===== */
+.glitch-text {
+  position: relative;
+  display: inline-block;
+}
+
+.glitch-text::before,
+.glitch-text::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: inherit;
+  -webkit-background-clip: inherit;
+  background-clip: inherit;
+  -webkit-text-fill-color: transparent;
+  overflow: hidden;
+}
+
+.glitch-text::before {
+  clip-path: inset(0 0 65% 0);
+  animation: glitch-top 3s ease-in-out infinite;
+}
+
+.glitch-text::after {
+  clip-path: inset(65% 0 0 0);
+  animation: glitch-bottom 3.5s ease-in-out infinite;
+}
+
+@keyframes glitch-top {
+  0%, 90%, 100% { transform: translate(0); }
+  92% { transform: translate(-2px, -1px); opacity: 0.8; }
+  94% { transform: translate(2px, 1px); opacity: 0.8; }
+  96% { transform: translate(-1px, 0px); }
+}
+
+@keyframes glitch-bottom {
+  0%, 88%, 100% { transform: translate(0); }
+  90% { transform: translate(2px, 1px); opacity: 0.8; }
+  93% { transform: translate(-2px, -1px); opacity: 0.8; }
+  95% { transform: translate(1px, 0px); }
+}
+
+/* ===== Scroll-triggered fade-in ===== */
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.scroll-reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===== Reduced motion ===== */
+@media (prefers-reduced-motion: reduce) {
+  .scroll-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .glitch-text::before,
+  .glitch-text::after {
+    animation: none;
+  }
+  .gradient-text-holo {
+    animation: none;
+  }
+  .group:hover .holo-border::before {
+    animation: none;
+  }
+  .group:hover .holo-border {
+    animation: none;
+  }
 }
